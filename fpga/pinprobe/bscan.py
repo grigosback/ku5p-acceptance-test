@@ -14,7 +14,22 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BSDL = '/opt/Xilinx/2026.1/data/parts/xilinx/kintexuplus/public/bsdl/xcku5p_ffvb676.bsd'
+BSDL_REL = 'data/parts/xilinx/kintexuplus/public/bsdl/xcku5p_ffvb676.bsd'
+
+
+def find_bsdl():
+    """$KU5P_BSDL, else the Vivado/Vitis install tree (BSDL files ship with Vivado)."""
+    if os.environ.get('KU5P_BSDL'):
+        return os.environ['KU5P_BSDL']
+    for var in ('XILINX_VIVADO', 'XILINX_VITIS'):
+        if os.environ.get(var):
+            p = os.path.join(os.environ[var], '..', BSDL_REL)
+            if os.path.exists(p):
+                return p
+    return os.path.join('/opt/Xilinx/2026.1', BSDL_REL)
+
+
+BSDL = find_bsdl()
 
 cells = {}
 for m in re.finditer(r'"\s*(\d+)\s+\((BC_\d+),\s*([^,]+),\s*(\w+),\s*(\w+)(?:,\s*(\d+),\s*(\d+),\s*(\w+))?\)',

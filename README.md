@@ -26,6 +26,31 @@ JTAG programming is volatile: a power cycle restores the factory flash image.
 | Hard IP | 1x PCIE40E4 (X3Y0), 1x CMACE4 100G Ethernet MAC/PCS+RS-FEC (X3Y3, next to quad 227; the QSFP is on 225) |
 | DDR4 | 32 bit, 2400 MT/s, one rank (two x16 devices), data in bank 64, address/command in bank 65; factory MIG calibration passes every stage |
 
+## Requirements and quick start
+
+- Vivado/Vitis 2026.1 (free BASIC tier is enough; Kintex UltraScale+ device support installed).
+  Scripts assume `/opt/Xilinx/2026.1`; the BSDL file is found through `$XILINX_VIVADO`/`$XILINX_VITIS`
+  or `$KU5P_BSDL`.
+- Linux with the Xilinx FTDI udev rules, the board on USB-C and 12 V.
+- For the GTY tests, a QSFP28 loopback module (FS QSFP-LOOP-100G here).
+
+```sh
+# GTY PRBS31, 4 QSFP lanes at 25.78125G for 60 s, LPM equaliser
+cd fpga/gty_prbs && vivado -mode batch -source build.tcl -tclargs 25.78125
+xsdb gty.tcl program out/gty_prbs_25p78125.bit
+xsdb gty.tcl test 60 25.78125 0 0x18 0 0 1
+
+# Pin probe: pull test, clocks, LED blink, UART beacon, QSFP EEPROM
+cd fpga/pinprobe && vivado -mode batch -source build.tcl -tclargs pulldown
+xsdb pinprobe.tcl program out/pinprobe_pulldown.bit
+xsdb pinprobe.tcl clocks 5
+xsdb pinprobe.tcl drive blink H9 J9 G11 H11
+xsdb pinprobe.tcl i2cread AE15 AE13 - 0x50 128 128
+xsdb pinprobe.tcl reboot          # back to the factory image
+```
+
+Run `hw_server` first if xsdb does not start one itself. JTAG programming is volatile.
+
 ## Pin map
 
 | Function | Pins | Notes |
@@ -115,3 +140,10 @@ calibration dump; `pinprobe_*` are the pull test, button and QSFP-unplug capture
 - DDR4 with my own MIG (needs the address/command order), PCIe x4 (needs a slot),
   FMC (needs a mezzanine), 100G Ethernet through the CMAC (needs a link partner such as the
   ConnectX-4), the QSFP ModSelL/ResetL/LPMode/IntL split, SPI flash part and bus width.
+
+## Credits and licence
+
+Written with [Claude Code](https://claude.com/claude-code) (Anthropic) as an AI-assisted bring-up
+of this board; see the commit trailers. MIT licence, see [LICENSE](LICENSE). The BSDL and package
+data come from the AMD Vivado installation and are not redistributed here, except
+`fpga/pinprobe/data/pkgpins.txt`, a pin list dumped from Vivado.

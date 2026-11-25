@@ -70,7 +70,14 @@ proc ctrl_bits {mode mask} {
     return $bits
 }
 set ::bsr_in [dict create]
-set bf [open /opt/Xilinx/2026.1/data/parts/xilinx/kintexuplus/public/bsdl/xcku5p_ffvb676.bsd]
+# BSDL: $KU5P_BSDL, else the Vivado/Vitis install tree
+set bsdl_rel data/parts/xilinx/kintexuplus/public/bsdl/xcku5p_ffvb676.bsd
+set bsdl /opt/Xilinx/2026.1/$bsdl_rel
+foreach v {XILINX_VIVADO XILINX_VITIS} {
+    if {[info exists ::env($v)] && [file exists $::env($v)/../$bsdl_rel]} { set bsdl $::env($v)/../$bsdl_rel }
+}
+if {[info exists ::env(KU5P_BSDL)]} { set bsdl $::env(KU5P_BSDL) }
+set bf [open $bsdl]
 foreach line [split [read $bf] \n] {
     if {[regexp {"\s*(\d+)\s+\(BC_2,\s*IO_(\w+),\s*input,} $line -> n p]} { dict set ::bsr_in $p $n }
 }
