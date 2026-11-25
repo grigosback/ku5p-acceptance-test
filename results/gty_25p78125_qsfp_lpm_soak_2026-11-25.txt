@@ -1,0 +1,56 @@
+settings: loopback=0 TXDIFFCTRL=0x18 post=0 pre=0 LPM
+magic 9B750016  ctrl 000000000000180000000080
+quad 224: tx_active=1 rx_active=1 tx_done=1 rx_done=1 cdr_stable=1
+quad 225: tx_active=1 rx_active=1 tx_done=1 rx_done=1 cdr_stable=1
+quad 226: tx_active=1 rx_active=1 tx_done=1 rx_done=1 cdr_stable=1
+quad 227: tx_active=1 rx_active=1 tx_done=1 rx_done=1 cdr_stable=1
+  X0Y0  q224.0 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y1  q224.1 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y2  q224.2 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y3  q224.3 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y4  q225.0 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=1 err_seen=1
+  X0Y5  q225.1 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=1 err_seen=1
+  X0Y6  q225.2 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=1 err_seen=1
+  X0Y7  q225.3 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=1 err_seen=1
+  X0Y8  q226.0 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y9  q226.1 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y10 q226.2 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y11 q226.3 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y12 q227.0 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y13 q227.1 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y14 q227.2 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+  X0Y15 q227.3 pgood=1 txpma=1 rxpma=1 cdrlock=1 prbs_locked=0 err_seen=0
+lanes locked: 4 -> X0Y4  q225.0, X0Y5  q225.1, X0Y6  q225.2, X0Y7  q225.3
+  t=  60s  error cycles on locked lanes: 0
+  t= 120s  error cycles on locked lanes: 0
+  t= 180s  error cycles on locked lanes: 0
+  t= 240s  error cycles on locked lanes: 0
+  t= 300s  error cycles on locked lanes: 0
+  t= 360s  error cycles on locked lanes: 0
+  t= 420s  error cycles on locked lanes: 0
+  t= 480s  error cycles on locked lanes: 0
+  t= 540s  error cycles on locked lanes: 0
+  t= 600s  error cycles on locked lanes: 0
+BER run: 600.3 s at 25.78125 Gb/s, PRBS31, loopback=0
+  X0Y0  q224.0 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y1  q224.1 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y2  q224.2 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y3  q224.3 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y4  q225.0 locked 100.0%  bits 1.548e+13  err_cycles 0      BER < 1.94e-13 (95%)
+  X0Y5  q225.1 locked 100.0%  bits 1.548e+13  err_cycles 0      BER < 1.94e-13 (95%)
+  X0Y6  q225.2 locked 100.0%  bits 1.548e+13  err_cycles 0      BER < 1.94e-13 (95%)
+  X0Y7  q225.3 locked 100.0%  bits 1.548e+13  err_cycles 0      BER < 1.94e-13 (95%)
+  X0Y8  q226.0 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y9  q226.1 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y10 q226.2 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y11 q226.3 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y12 q227.0 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y13 q227.1 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y14 q227.2 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+  X0Y15 q227.3 locked   0.0%  bits 0.000e+00  err_cycles 0      BER -
+Error injection (TX lane -> RX lanes that saw it):
+  TX X0Y4  q225.0 x5 -> X0Y4  q225.0 (+10)
+  TX X0Y5  q225.1 x5 -> X0Y5  q225.1 (+10)
+  TX X0Y6  q225.2 x5 -> X0Y6  q225.2 (+10)
+  TX X0Y7  q225.3 x5 -> X0Y7  q225.3 (+10)
+ctrl 000000000000180000000084 (rx polarity mask 0000)

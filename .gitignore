@@ -1,0 +1,8 @@
+fpga/*/build*/
+fpga/*/out/
+fpga/*/*.log
+fpga/*/*.jou
+fpga/*/.Xil/
+fpga/*/out_build.log
+fpga/*/__pycache__/
+fpga/*/clockInfo.txt
